@@ -1,0 +1,24 @@
+class Solution:
+    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
+            count = {}
+            for n in nums:
+                count[n] = 1 + count.get(n,0)
+
+            sorted_key = sorted(count.keys(), key=lambda x: count[x], reverse=True)
+            return sorted_key[:k]
+            # freq = [[] for _ in range(len(nums))]
+
+            # for n in nums:
+            #     count[n] = 1 + count.get(n, 0)
+            
+            # for n, c in count.items():
+            #     freq[c].append(n)
+
+            # res = []
+            # for i in range(len(freq) - 1, 0, -1):
+            #     for n in freq[i]:
+            #         res.append(n)
+            #         if len(res) ==k:
+            #             return res
+
+
